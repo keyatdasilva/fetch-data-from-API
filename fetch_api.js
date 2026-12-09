@@ -1,7 +1,7 @@
-// Store the API's base URL in a constant
+// TODO: Store the API's base URL in a constant
 const BASE_URL = "https://matthew-dean-brown.github.io/lifechoices_api/";
 
-// Use fetch() with .then() to get all books and log them to the console
+// TODO: Use fetch() with .then() to get all books and log them to the console
 function getBooksWithThen() {
   return fetch(BASE_URL)
     .then((response) => response.json())
@@ -10,15 +10,14 @@ function getBooksWithThen() {
     });
 }
 
-// Rewrite the same request as an async function using async/await
+// TODO: Rewrite the same request as an async function using async/await
 async function getBooksAsync() {
   const response = await fetch(BASE_URL);
   const data = await response.json();
   console.log("Books (using async/await):", data.books);
 }
 
-// Check response.ok and throw an error if the request fails
-// Gets one collection (books, authors, members or loans) from the data
+// TODO: Check response.ok and throw an error if the request fails
 async function getCollection(name) {
   const response = await fetch(BASE_URL);
 
@@ -30,7 +29,7 @@ async function getCollection(name) {
   return data[name];
 }
 
-// Fetch a single book by its id and log its title and year using a template literal
+// TODO: Fetch a single book by its id and log its title and year using a template literal
 async function getBookById(id) {
   const books = await getCollection("books");
   const book = books.find((item) => item.id === id);
@@ -42,7 +41,7 @@ async function getBookById(id) {
   console.log(`Book ${id}: "${book.title}" was published in ${book.year}`);
 }
 
-// Fetch the authors and the members at the same time using Promise.all()
+// TODO: Fetch the authors and the members at the same time using Promise.all()
 async function getAuthorsAndMembers() {
   const [authors, members] = await Promise.all([
     getCollection("authors"),
@@ -53,7 +52,7 @@ async function getAuthorsAndMembers() {
   console.log("Members:", members);
 }
 
-// Wrap your requests in try...catch and log a friendly error message
+// TODO: Wrap your requests in try...catch and log a friendly error message
 async function run() {
   try {
     await getBooksWithThen();
